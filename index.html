@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Jv Xchange</title>
+<style>body{font-family:sans-serif;padding:20px;background:#f5f5f5}input,select,button{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ddd}button{background:#000;color:#fff}</style>
+</head><body>
+<h2>Jv Xchange</h2><p>Airtime & Data - Fast & Cheap</p>
+<h3>Buy Airtime</h3>
+<select id="network"><option>MTN</option><option>GLO</option><option>AIRTEL</option><option>9MOBILE</option></select>
+<input id="phone" placeholder="Phone e.g 08012345678">
+<input id="amount" placeholder="Amount e.g 1000" type="number">
+<button onclick="buyAirtime()">Buy Airtime</button>
+<p id="msg"></p>
+<script>
+async function callTopupmate(endpoint, payload){
+  const res = await fetch(`/api/topupmate?endpoint=${endpoint}`, {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify(payload)
+  });
+  return await res.json();
+}
+async function buyAirtime(){
+  const data = await callTopupmate("airtime/", {
+    network: document.getElementById("network").value,
+    phone: document.getElementById("phone").value,
+    amount: Number(document.getElementById("amount").value)
+  });
+  document.getElementById("msg").innerText = JSON.stringify(data);
+}
+</script>
+</body></html>
